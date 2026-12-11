@@ -12,6 +12,8 @@ An open-source, offline, universal file converter.
 ![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+<img src="docs/demo-sag-tik.gif" width="720" alt="Morph: right-click → Convert → PNG">
+
 [English](#english) · [Türkçe](#türkçe)
 
 </div>
