@@ -2,19 +2,125 @@
 
 # ⇄ Morph
 
-**Her dosya. Tek tık.**
-Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.
+**Every file. One click.**
+An open-source, offline, universal file converter.
 
-*Every file. One click. An open-source, offline, universal file converter.*
+*Her dosya. Tek tık. Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.*
 
-![Durum](https://img.shields.io/badge/durum-erken%20s%C3%BCr%C3%BCm-orange)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.3-blue)
+![Status](https://img.shields.io/badge/status-early%20release-orange)
+![Version](https://img.shields.io/badge/version-v0.3-blue)
 ![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
-![Lisans](https://img.shields.io/badge/lisans-MIT-green)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-[Türkçe](#türkçe) · [English](#english)
+[English](#english) · [Türkçe](#türkçe)
 
 </div>
+
+---
+
+## English
+
+### What is Morph?
+
+Everyone has asked "how do I open this file?" Most people end up uploading their files to ad-filled converter sites. Morph does it all in one simple, offline program:
+
+- **Drop a file, pick a format, done.** A VLC-like interface with no cluttered menus.
+- **Or don't even open it:** right-click a file → **Convert → WEBP**.
+- **Your original is never touched.** The converted copy is saved next to it.
+- **Offline and free.** Your files never leave your computer. No ads, no account.
+- **Cross-category conversions:** folder → self-extracting EXE, ZIP → PDF, PDF → Word, video → GIF.
+
+> Morph was developed under the working name **Dönüştür** ("Convert" in Turkish), which still appears in the v0.3 code and builds.
+
+### Status
+
+Morph is an **early release** (v0.3).
+
+| Area | Status |
+|---|---|
+| Conversion core (Rust) | ✅ Passes 11 automated tests, including real video, audio, subtitle, document and PDF conversions with FFmpeg, Pandoc and PDFium |
+| On real Windows | ✅ Right-click submenu, folder → EXE and image → GIF work |
+| Not yet tried on Windows | ⏳ HEIC/RAW decoding, the installer, the CLI and most formats |
+| Known bug | 🐞 The UI opens in English on Turkish Windows and must be switched by hand |
+| macOS and Linux | ⏳ Built by GitHub Actions, never tested |
+| Code signing | ⏳ Unsigned, so Windows SmartScreen may warn |
+
+> **Note:** the v0.3 source code has not been uploaded to this repository yet; only a starter skeleton is here for now.
+
+Found a bug? Please [open an issue](../../issues).
+
+### Features
+
+- Drag and drop, one-click conversion, batch conversion
+- Windows right-click submenu (**Right-click → Convert → format**), self-repairing if the app folder moves
+- Real progress percentage, **Cancel**, **Show in folder**, image preview
+- Friendly error messages instead of raw engine output
+- File type detected by **content**, not extension
+- **Safe writes:** output goes to a temp file and is renamed only on success, so no half-written files
+- EXIF data preserved
+- Dark and light themes, Turkish and English UI, most-used formats first
+- Shortcuts: **1–9** pick a format, **Ctrl+O** open, **Esc** cancel
+- Quality and resize options, **"shrink under 25 MB"** target, video trimming, GIF settings, output folder, multi-size ICO
+- ~**7.5 MB** app; FFmpeg, Pandoc and PDFium are downloaded on first use
+- No-admin installer, portable build, update notice
+
+### Supported formats
+
+| Category | Formats | Engine |
+|---|---|---|
+| Images | PNG, JPG, WEBP, BMP, GIF, ICO, TIFF, AVIF, JXL, SVG, PSD (read) | Built-in (Rust) |
+| iPhone and RAW photos | HEIC, CR2, NEF, ARW (read) | Windows codecs |
+| Video and audio | MP4, MKV, WEBM, MP3, WAV and more, video → GIF | FFmpeg |
+| Subtitles | SRT, VTT, ASS | FFmpeg |
+| Documents | DOCX, ODT, MD, HTML, EPUB, RTF, TXT | Pandoc |
+| PDF | PDF → images, text, Word; images → PDF | PDFium, built-in |
+| Office | DOCX/PPTX/XLSX ↔ PDF, Excel ↔ CSV | LibreOffice (install separately) |
+| E-books | EPUB, MOBI, AZW3 | Calibre (install separately) |
+| Archives | ZIP, 7Z, TAR.GZ; folder/ZIP → **self-extracting EXE** | Built-in |
+| 3D models | OBJ, STL, PLY, glTF, GLB | Built-in (Rust) |
+| Fonts | TTF/OTF → WOFF | Built-in |
+| Data | JSON, YAML, TOML, CSV | Built-in |
+
+> Opening HEIC requires Microsoft's **HEIF Image Extensions** from the Microsoft Store.
+
+### Install
+
+Builds will be published on the [Releases](../../releases) page: a no-admin installer and a portable zip. Since the app is unsigned, choose **More info → Run anyway** if SmartScreen warns.
+
+### Build from source
+
+```bash
+cargo install tauri-cli
+cargo tauri dev      # run in development mode
+cargo tauri build    # build the installer
+```
+
+### Command line
+
+```bash
+donustur --to img:webp foto.png
+```
+
+> The CLI is named `donustur` in v0.3 and will become `morph`.
+
+### Contributing: add a conversion without writing Rust
+
+Conversions are defined as small `.toml` **recipes**: source format, target format, engine and command. Write a recipe and open a pull request. See `CONTRIBUTING.md`.
+
+### Roadmap
+
+- [ ] Pick the UI language from the Windows language
+- [ ] Test every format on Windows with real files
+- [ ] Code signing (SignPath's open-source program)
+- [ ] Show in the first-level Windows 11 context menu (needs signing)
+- [ ] Test macOS and Linux builds
+- [ ] FBX, WOFF2, XML and game textures (DDS writing)
+- [ ] Rename everything to Morph
+- [ ] Publish the landing page on GitHub Pages
+
+### License
+
+[MIT](LICENSE). FFmpeg, Pandoc, PDFium, LibreOffice and Calibre are separate projects under their own licenses. They are not bundled with Morph; they are downloaded on first use or installed separately.
 
 ---
 
@@ -149,109 +255,3 @@ Ayrıntılar için `CONTRIBUTING.md` dosyasına bak.
 ### Lisans
 
 [MIT](LICENSE). FFmpeg, Pandoc, PDFium, LibreOffice ve Calibre ayrı projelerdir ve kendi lisanslarına tabidir. Morph'un içinde gelmezler, ilk ihtiyaçta indirilir ya da ayrıca kurulurlar.
-
----
-
-## English
-
-### What is Morph?
-
-Everyone has asked "how do I open this file?" Most people end up uploading their files to ad-filled converter sites. Morph does it all in one simple, offline program:
-
-- **Drop a file, pick a format, done.** A VLC-like interface with no cluttered menus.
-- **Or don't even open it:** right-click a file → **Convert → WEBP**.
-- **Your original is never touched.** The converted copy is saved next to it.
-- **Offline and free.** Your files never leave your computer. No ads, no account.
-- **Cross-category conversions:** folder → self-extracting EXE, ZIP → PDF, PDF → Word, video → GIF.
-
-> Morph was developed under the working name **Dönüştür** ("Convert" in Turkish), which still appears in the v0.3 code and builds.
-
-### Status
-
-Morph is an **early release** (v0.3).
-
-| Area | Status |
-|---|---|
-| Conversion core (Rust) | ✅ Passes 11 automated tests, including real video, audio, subtitle, document and PDF conversions with FFmpeg, Pandoc and PDFium |
-| On real Windows | ✅ Right-click submenu, folder → EXE and image → GIF work |
-| Not yet tried on Windows | ⏳ HEIC/RAW decoding, the installer, the CLI and most formats |
-| Known bug | 🐞 The UI opens in English on Turkish Windows and must be switched by hand |
-| macOS and Linux | ⏳ Built by GitHub Actions, never tested |
-| Code signing | ⏳ Unsigned, so Windows SmartScreen may warn |
-
-> **Note:** the v0.3 source code has not been uploaded to this repository yet; only a starter skeleton is here for now.
-
-Found a bug? Please [open an issue](../../issues).
-
-### Features
-
-- Drag and drop, one-click conversion, batch conversion
-- Windows right-click submenu (**Right-click → Convert → format**), self-repairing if the app folder moves
-- Real progress percentage, **Cancel**, **Show in folder**, image preview
-- Friendly error messages instead of raw engine output
-- File type detected by **content**, not extension
-- **Safe writes:** output goes to a temp file and is renamed only on success, so no half-written files
-- EXIF data preserved
-- Dark and light themes, Turkish and English UI, most-used formats first
-- Shortcuts: **1–9** pick a format, **Ctrl+O** open, **Esc** cancel
-- Quality and resize options, **"shrink under 25 MB"** target, video trimming, GIF settings, output folder, multi-size ICO
-- ~**7.5 MB** app; FFmpeg, Pandoc and PDFium are downloaded on first use
-- No-admin installer, portable build, update notice
-
-### Supported formats
-
-| Category | Formats | Engine |
-|---|---|---|
-| Images | PNG, JPG, WEBP, BMP, GIF, ICO, TIFF, AVIF, JXL, SVG, PSD (read) | Built-in (Rust) |
-| iPhone and RAW photos | HEIC, CR2, NEF, ARW (read) | Windows codecs |
-| Video and audio | MP4, MKV, WEBM, MP3, WAV and more, video → GIF | FFmpeg |
-| Subtitles | SRT, VTT, ASS | FFmpeg |
-| Documents | DOCX, ODT, MD, HTML, EPUB, RTF, TXT | Pandoc |
-| PDF | PDF → images, text, Word; images → PDF | PDFium, built-in |
-| Office | DOCX/PPTX/XLSX ↔ PDF, Excel ↔ CSV | LibreOffice (install separately) |
-| E-books | EPUB, MOBI, AZW3 | Calibre (install separately) |
-| Archives | ZIP, 7Z, TAR.GZ; folder/ZIP → **self-extracting EXE** | Built-in |
-| 3D models | OBJ, STL, PLY, glTF, GLB | Built-in (Rust) |
-| Fonts | TTF/OTF → WOFF | Built-in |
-| Data | JSON, YAML, TOML, CSV | Built-in |
-
-> Opening HEIC requires Microsoft's **HEIF Image Extensions** from the Microsoft Store.
-
-### Install
-
-Builds will be published on the [Releases](../../releases) page: a no-admin installer and a portable zip. Since the app is unsigned, choose **More info → Run anyway** if SmartScreen warns.
-
-### Build from source
-
-```bash
-cargo install tauri-cli
-cargo tauri dev      # run in development mode
-cargo tauri build    # build the installer
-```
-
-### Command line
-
-```bash
-donustur --to img:webp foto.png
-```
-
-> The CLI is named `donustur` in v0.3 and will become `morph`.
-
-### Contributing: add a conversion without writing Rust
-
-Conversions are defined as small `.toml` **recipes**: source format, target format, engine and command. Write a recipe and open a pull request. See `CONTRIBUTING.md`.
-
-### Roadmap
-
-- [ ] Pick the UI language from the Windows language
-- [ ] Test every format on Windows with real files
-- [ ] Code signing (SignPath's open-source program)
-- [ ] Show in the first-level Windows 11 context menu (needs signing)
-- [ ] Test macOS and Linux builds
-- [ ] FBX, WOFF2, XML and game textures (DDS writing)
-- [ ] Rename everything to Morph
-- [ ] Publish the landing page on GitHub Pages
-
-### License
-
-[MIT](LICENSE). FFmpeg, Pandoc, PDFium, LibreOffice and Calibre are separate projects under their own licenses. They are not bundled with Morph; they are downloaded on first use or installed separately.
