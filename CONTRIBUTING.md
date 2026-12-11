@@ -1,6 +1,6 @@
 # Katkı Rehberi
 
-Teşekkürler! Dönüştür'e üç şekilde katkı yapabilirsin:
+Teşekkürler! Morph'a üç şekilde katkı yapabilirsin:
 
 ## 1. Kodsuz tarif ekle (en kolayı)
 `tarifler/` klasörüne bir `.toml` dosyası koy. Örnek: [`tarifler/ornek.toml`](tarifler/ornek.toml).
@@ -10,7 +10,7 @@ Beğenilen tarifler varsayılan pakete eklenir — Pull Request aç.
 1. `core/src/lib.rs` → `recipes_for`: hangi dosyada hangi buton görünecek
 2. `core/src/lib.rs` → `run_recipe`: dönüşüm ne yapacak (gerekirse yeni modül)
 3. `core/src/tests.rs`: en az bir test
-4. `cargo test -p donustur-core`
+4. `cargo test -p morph-core`
 
 Kurallar:
 - Orijinal dosyaya asla yazma; çıktıyı `out` yoluna yaz (geçici dosya/taşıma çekirdekte yapılır).
@@ -25,5 +25,5 @@ Issue açarken: Windows sürümü, dosya türü, alttaki hata mesajının ekran 
 ```bash
 cargo install tauri-cli --version "^2"
 cargo tauri dev
-cargo test -p donustur-core
+cargo test -p morph-core
 ```

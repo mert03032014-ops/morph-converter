@@ -37,12 +37,12 @@ pub const ENGINES: &[Engine] = &[
 
 fn engine(name: &str) -> Option<&'static Engine> { ENGINES.iter().find(|x| x.name == name) }
 
-/// İndirilen motorların klasörü: %LOCALAPPDATA%\Donustur\engines (ya da ~/.local/share/donustur/engines)
+/// İndirilen motorların klasörü: %LOCALAPPDATA%\Morph\engines (ya da ~/.local/share/Morph/engines)
 pub fn data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/share")))
         .unwrap_or_else(std::env::temp_dir);
-    base.join("Donustur").join("engines")
+    base.join("Morph").join("engines")
 }
 
 fn exe_dir() -> Option<PathBuf> { std::env::current_exe().ok()?.parent().map(Path::to_path_buf) }

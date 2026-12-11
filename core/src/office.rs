@@ -4,7 +4,7 @@ use crate::{e, engines, s, Ctx, Result};
 use std::path::Path;
 
 pub fn convert(src: &Path, out: &Path, to: &str, ctx: &Ctx) -> Result<()> {
-    let tmp = std::env::temp_dir().join(format!("donustur-lo-{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("morph-lo-{}", std::process::id()));
     std::fs::create_dir_all(&tmp).map_err(e)?;
     // ayrı profil: açık LibreOffice penceresi varsa çakışmasın
     let profile = format!("-env:UserInstallation=file:///{}", tmp.join("profil").display().to_string().replace('\\', "/"));

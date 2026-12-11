@@ -8,7 +8,7 @@ An open-source, offline, universal file converter.
 *Her dosya. Tek tık. Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.*
 
 ![Status](https://img.shields.io/badge/status-early%20release-orange)
-![Version](https://img.shields.io/badge/version-v0.3-blue)
+![Version](https://img.shields.io/badge/version-v0.3.1-blue)
 ![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -30,11 +30,11 @@ Everyone has asked "how do I open this file?" Most people end up uploading their
 - **Offline and free.** Your files never leave your computer. No ads, no account.
 - **Cross-category conversions:** folder → self-extracting EXE, ZIP → PDF, PDF → Word, video → GIF.
 
-> Morph was developed under the working name **Dönüştür** ("Convert" in Turkish), which still appears in the v0.3 code and builds.
+> Morph was developed under the working name **Dönüştür** ("Convert" in Turkish). Since v0.3.1 everything is named Morph.
 
 ### Status
 
-Morph is an **early release** (v0.3).
+Morph is an **early release** (v0.3.1).
 
 | Area | Status |
 |---|---|
@@ -45,7 +45,6 @@ Morph is an **early release** (v0.3).
 | macOS and Linux | ⏳ Built by GitHub Actions, never tested |
 | Code signing | ⏳ Unsigned, so Windows SmartScreen may warn |
 
-> **Note:** the v0.3 source code has not been uploaded to this repository yet; only a starter skeleton is here for now.
 
 Found a bug? Please [open an issue](../../issues).
 
@@ -98,10 +97,9 @@ cargo tauri build    # build the installer
 ### Command line
 
 ```bash
-donustur --to img:webp foto.png
+morph --to img:webp foto.png
 ```
 
-> The CLI is named `donustur` in v0.3 and will become `morph`.
 
 ### Contributing: add a conversion without writing Rust
 
@@ -115,7 +113,7 @@ Conversions are defined as small `.toml` **recipes**: source format, target form
 - [ ] Show in the first-level Windows 11 context menu (needs signing)
 - [ ] Test macOS and Linux builds
 - [ ] FBX, WOFF2, XML and game textures (DDS writing)
-- [ ] Rename everything to Morph
+- [x] Rename everything to Morph
 - [ ] Publish the landing page on GitHub Pages
 
 ### Code signing policy
@@ -142,11 +140,11 @@ Morph bu işi tek bir sade programda topluyor:
 - **Çevrimdışı ve ücretsiz.** Dosyaların bilgisayarından çıkmaz, reklam yok, hesap yok.
 - **Kategoriler arası dönüşüm:** klasör → kendini açan EXE, ZIP → PDF, PDF → Word, video → GIF.
 
-> Proje, **Dönüştür** çalışma adıyla geliştirildi. Kaynak kodda ve v0.3 sürümünde bu ad geçiyor; ad ileride Morph olarak güncellenecek.
+> Proje, **Dönüştür** çalışma adıyla geliştirildi. v0.3.1 ile her yerde adı Morph oldu.
 
 ### Durum
 
-Morph **erken aşamada** (v0.3). Dürüst tablo şu:
+Morph **erken aşamada** (v0.3.1). Dürüst tablo şu:
 
 | Alan | Durum |
 |---|---|
@@ -157,7 +155,6 @@ Morph **erken aşamada** (v0.3). Dürüst tablo şu:
 | Mac ve Linux | ⏳ GitHub Actions ile derleniyor, ama hiç denenmedi |
 | İmza | ⏳ Program imzasız, Windows SmartScreen uyarı verebilir |
 
-> **Not:** v0.3 kaynak kodu bu repoya henüz yüklenmedi; şu an burada yalnızca başlangıç iskeleti var.
 
 Hata bulursan lütfen [issue aç](../../issues). Her rapor işe yarar.
 
@@ -234,10 +231,9 @@ cargo tauri build    # kurulum dosyasını üret
 ### Komut satırı
 
 ```bash
-donustur --to img:webp foto.png
+morph --to img:webp foto.png
 ```
 
-> v0.3 kaynak kodunda komut adı `donustur`. Ad değişikliğiyle birlikte `morph` olacak.
 
 ### Katkı: kod bilmeden yeni dönüşüm ekle
 
@@ -253,7 +249,7 @@ Ayrıntılar için `CONTRIBUTING.md` dosyasına bak.
 - [ ] Windows 11'in ilk sağ tık menüsünde görünmek (imza gerekiyor)
 - [ ] Mac ve Linux sürümlerini denemek
 - [ ] FBX, WOFF2, XML ve oyun texture'ları (DDS yazma)
-- [ ] Adı her yerde Morph olarak güncellemek
+- [x] Adı her yerde Morph olarak güncellemek
 - [ ] Tanıtım sayfasını GitHub Pages'te yayınlamak
 
 ### Kod imzalama politikası (Code signing policy)

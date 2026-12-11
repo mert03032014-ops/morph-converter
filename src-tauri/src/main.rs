@@ -3,14 +3,14 @@
 
 mod shell;
 
-use donustur_core::{self as core, Ctx, Options};
+use morph_core::{self as core, Ctx, Options};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use tauri::{Emitter, State};
 
-/// GitHub deposu ("kullanici/donustur"). Güncelleme kontrolü için doldur.
-pub const REPO: &str = "KULLANICI_ADI/donustur";
+/// GitHub deposu. Güncelleme kontrolü bu deponun son sürümüne bakar.
+pub const REPO: &str = "mert03032014-ops/morph-converter";
 
 #[derive(Default)]
 struct Cancel(Arc<AtomicBool>);
@@ -94,7 +94,7 @@ async fn check_update() -> Option<(String, String)> {
     if REPO.starts_with("KULLANICI") { return None; }
     tauri::async_runtime::spawn_blocking(|| {
         let v: serde_json::Value = ureq::get(&format!("https://api.github.com/repos/{REPO}/releases/latest"))
-            .set("User-Agent", "donustur").call().ok()?.into_string().ok().and_then(|s| serde_json::from_str(&s).ok())?;
+            .set("User-Agent", "morph").call().ok()?.into_string().ok().and_then(|s| serde_json::from_str(&s).ok())?;
         let tag = v["tag_name"].as_str()?.trim_start_matches('v').to_string();
         let num = |s: &str| s.split('.').map(|x| x.parse::<u32>().unwrap_or(0)).collect::<Vec<_>>();
         let url = v["html_url"].as_str()?.to_string();
@@ -114,6 +114,6 @@ fn main() {
         .invoke_handler(tauri::generate_handler![recipes, set_lang, convert, cancel, engines, install_engine, thumbnail,
             reveal, open_url, initial_paths, context_menu, check_update])
         .run(tauri::generate_context!())
-        .expect("Dönüştür başlatılamadı");
+        .expect("Morph başlatılamadı");
 }
 

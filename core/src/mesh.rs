@@ -25,7 +25,7 @@ pub fn read(p: &Path) -> R<Mesh> {
 pub fn write(m: &Mesh, p: &Path, ext: &str) -> R<()> {
     let bytes = match ext {
         "obj" => {
-            let mut s = String::from("# Donustur\n");
+            let mut s = String::from("# Morph\n");
             for v in &m.v { writeln!(s, "v {} {} {}", v[0], v[1], v[2]).unwrap(); }
             for f in &m.f { writeln!(s, "f {} {} {}", f[0] + 1, f[1] + 1, f[2] + 1).unwrap(); }
             s.into_bytes()
@@ -231,7 +231,7 @@ fn write_glb(m: &Mesh) -> Vec<u8> {
     for f in &m.f { for i in f { bin.extend(i.to_le_bytes()); } }
     let ilen = bin.len() - vlen;
     while bin.len() % 4 != 0 { bin.push(0); }
-    let json = format!(r#"{{"asset":{{"version":"2.0","generator":"Donustur"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],"meshes":[{{"primitives":[{{"attributes":{{"POSITION":0}},"indices":1}}]}}],"buffers":[{{"byteLength":{}}}],"bufferViews":[{{"buffer":0,"byteLength":{vlen},"target":34962}},{{"buffer":0,"byteOffset":{vlen},"byteLength":{ilen},"target":34963}}],"accessors":[{{"bufferView":0,"componentType":5126,"count":{},"type":"VEC3","min":[{},{},{}],"max":[{},{},{}]}},{{"bufferView":1,"componentType":5125,"count":{},"type":"SCALAR"}}]}}"#,
+    let json = format!(r#"{{"asset":{{"version":"2.0","generator":"Morph"}},"scene":0,"scenes":[{{"nodes":[0]}}],"nodes":[{{"mesh":0}}],"meshes":[{{"primitives":[{{"attributes":{{"POSITION":0}},"indices":1}}]}}],"buffers":[{{"byteLength":{}}}],"bufferViews":[{{"buffer":0,"byteLength":{vlen},"target":34962}},{{"buffer":0,"byteOffset":{vlen},"byteLength":{ilen},"target":34963}}],"accessors":[{{"bufferView":0,"componentType":5126,"count":{},"type":"VEC3","min":[{},{},{}],"max":[{},{},{}]}},{{"bufferView":1,"componentType":5125,"count":{},"type":"SCALAR"}}]}}"#,
         bin.len(), m.v.len(), mn[0], mn[1], mn[2], mx[0], mx[1], mx[2], m.f.len() * 3);
     let mut j = json.into_bytes();
     while j.len() % 4 != 0 { j.push(b' '); }

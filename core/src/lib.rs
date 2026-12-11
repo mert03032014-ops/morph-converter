@@ -1,4 +1,4 @@
-//! Dönüştür çekirdeği: dosya türünü algılar, uygun tarifleri listeler, dönüştürür.
+//! Morph çekirdeği: dosya türünü algılar, uygun tarifleri listeler, dönüştürür.
 //! Yeni format: `recipes_for` içine tarif + `run_recipe` içine kol. Ya da kodsuz: `tarifler/*.toml`.
 
 mod archive;
@@ -293,7 +293,7 @@ fn unique_out(dir: &Path, src: &Path, ext: &str) -> PathBuf {
 fn temp_of(p: &Path) -> PathBuf {
     let name = p.file_name().and_then(|x| x.to_str()).unwrap_or("cikti");
     let (stem, ext) = match name.split_once('.') { Some((a, b)) if p.extension().is_some() => (a, format!(".{b}")), _ => (name, String::new()) };
-    p.with_file_name(format!(".{stem}.donustur-tmp{ext}"))
+    p.with_file_name(format!(".{stem}.morph-tmp{ext}"))
 }
 
 /// Teknik hataları anlaşılır cümleye çevirir; ayrıntıyı alta ekler.

@@ -1,8 +1,8 @@
 [package]
-name = "donustur-core"
-version = "0.3.0"
+name = "morph-core"
+version = "0.3.1"
 edition = "2021"
-license = "GPL-3.0-or-later"
+license = "MIT"
 
 [dependencies]
 image = { version = "0.25", features = ["avif"] }

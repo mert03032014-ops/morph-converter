@@ -7,7 +7,7 @@ fn dir(name: &str) -> PathBuf {
     d
 }
 fn c(p: &Path, id: &str) -> PathBuf { convert(p, id, &Options::default(), &Ctx::silent()).unwrap_or_else(|x| panic!("{id}: {x}")) }
-fn no_tmp(d: &Path) { assert!(fs::read_dir(d).unwrap().flatten().all(|x| !x.file_name().to_string_lossy().contains("donustur-tmp"))); }
+fn no_tmp(d: &Path) { assert!(fs::read_dir(d).unwrap().flatten().all(|x| !x.file_name().to_string_lossy().contains("morph-tmp"))); }
 
 #[test]
 fn image_everything() {

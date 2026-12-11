@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<title>Dönüştür</title>
+<title>Morph</title>
 <style>
   :root{--bg:#f3f3f3;--panel:#fff;--bar:#e6e6e6;--line:#c9c9c9;--text:#222;--muted:#777;--accent:#f08c00;--soft:#fff7ec;--ok:#2e8b3d;--err:#c0392b;--btn1:#fff;--btn2:#ececec}
   .dark{--bg:#1e1f22;--panel:#2b2d31;--bar:#25262a;--line:#3d3f45;--text:#e8e8e8;--muted:#9a9ca3;--soft:#3a2f20;--btn1:#3a3c42;--btn2:#323438;--ok:#5cc46e;--err:#ef6b5b}
@@ -112,7 +112,7 @@ const L = {
     engHint:'Bazı formatlar için ek motor gerekir. İndirilebilenler ilk kullanımda kendiliğinden iner.', ok:'Hazır ✓', get:'İndir', install:'Kur',
     need:'Bu dönüşüm için gerekli: ', on:'Açık ✓', off:'Kapalı', ctxOn:'Sağ tık menüsü eklendi — Windows 11: Shift + sağ tık',
     ctxOff:'Sağ tık menüsü kaldırıldı', update:v=>`Yeni sürüm var: ${v} — indirmek için tıkla`,
-    aboutText:'Dönüştür 0.3 — açık kaynak, çevrimdışı, reklamsız (GPL-3.0). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar' },
+    aboutText:'Morph 0.3.1 — açık kaynak, çevrimdışı, reklamsız (MIT). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar' },
   en: { file:'File', folder:'Folder', settings:'Settings', engines:'Engines', ctx:'Context menu', about:'About', cancel:'Cancel',
     reveal:'Show in folder', drop:'Drop files here', dropHint:'or click to choose — originals are never touched, a copy is saved next to them',
     pick:'Convert to…', none:'This file type isn\'t supported yet', nFiles:n=>`${n} files`, common:'Conversions for all of them:',
@@ -122,7 +122,7 @@ const L = {
     engHint:'Some formats need an extra engine. Downloadable ones install automatically on first use.', ok:'Ready ✓', get:'Download', install:'Install',
     need:'Required for this conversion: ', on:'On ✓', off:'Off', ctxOn:'Context menu added — Windows 11: Shift + right-click',
     ctxOff:'Context menu removed', update:v=>`New version available: ${v} — click to download`,
-    aboutText:'Dönüştür 0.3 — open source, offline, no ads (GPL-3.0). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings' },
+    aboutText:'Morph 0.3.1 — open source, offline, no ads (MIT). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings' },
 };
 let lang = store.get('lang2', 'tr');
 const tx = k => L[lang][k];

@@ -8,7 +8,7 @@ Windows builds of Morph are signed so that users can verify they come from this 
 
 ## What gets signed
 
-- Only binaries built from the source code in this repository, by the [Release workflow](.github/workflows/release.yml) on GitHub Actions.
+- Only binaries built from the source code in this repository, by the [Release workflow](.github/workflows/release.yml) on GitHub Actions: `Morph.exe`, its helper `sfx-stub.exe` and the `Morph-Setup` installer.
 - Third-party programs that Morph downloads or uses (FFmpeg, Pandoc, PDFium, LibreOffice, Calibre) are **not** signed by this project.
 - Every release is signed only after a team member manually approves the signing request in SignPath.
 

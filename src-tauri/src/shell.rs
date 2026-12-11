@@ -1,17 +1,17 @@
 //! İşletim sistemiyle ilgili işler: komut satırı modu, sağ tık menüsü, klasörde göster.
 
-use donustur_core::{self as core, Ctx, Options};
+use morph_core::{self as core, Ctx, Options};
 use std::path::Path;
 
-const HELP: &str = "Dönüştür — her dosyayı başka formata çevir
+const HELP: &str = "Morph — her dosyayı başka formata çevir
 
 Kullanım:
-  donustur                          pencereyi aç
-  donustur DOSYA...                 dosyalarla pencereyi aç
-  donustur --list DOSYA             o dosya için dönüşümleri listele
-  donustur --to TARIF DOSYA...      pencere açmadan dönüştür (ör. --to img:webp foto.png)
-  donustur --install-menu           sağ tık menüsünü ekle
-  donustur --uninstall-menu         sağ tık menüsünü kaldır
+  morph                          pencereyi aç
+  morph DOSYA...                 dosyalarla pencereyi aç
+  morph --list DOSYA             o dosya için dönüşümleri listele
+  morph --to TARIF DOSYA...      pencere açmadan dönüştür (ör. --to img:webp foto.png)
+  morph --install-menu           sağ tık menüsünü ekle
+  morph --uninstall-menu         sağ tık menüsünü kaldır
 ";
 
 fn console() -> bool {
@@ -26,7 +26,7 @@ fn alert(msg: &str) {
     unsafe {
         use windows::core::HSTRING;
         use windows::Win32::UI::WindowsAndMessaging::*;
-        MessageBoxW(None, &HSTRING::from(msg), &HSTRING::from("Dönüştür"), MB_OK | MB_ICONWARNING);
+        MessageBoxW(None, &HSTRING::from(msg), &HSTRING::from("Morph"), MB_OK | MB_ICONWARNING);
     }
     #[cfg(not(windows))]
     eprintln!("{msg}");
@@ -89,12 +89,12 @@ mod menu {
     use winreg::{enums::*, RegKey};
 
     const ROOT: &str = r"Software\Classes";
-    const STATE: &str = r"Software\Donustur";
+    const STATE: &str = r"Software\Morph";
 
     fn exe() -> String { std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default() }
 
     fn add_menu(hk: &RegKey, base: &str, recipes: &[core::Recipe], exe: &str) -> std::io::Result<()> {
-        let (k, _) = hk.create_subkey(format!(r"{base}\shell\Donustur"))?;
+        let (k, _) = hk.create_subkey(format!(r"{base}\shell\Morph"))?;
         k.set_value("MUIVerb", &"Dönüştür")?;
         k.set_value("Icon", &exe.to_string())?;
         k.set_value("SubCommands", &"")?;
@@ -121,8 +121,8 @@ mod menu {
         }
         add_menu(&hk, &format!(r"{ROOT}\Directory"), &core::recipes_for(&std::env::temp_dir()), &exe)?;
         // tanınmayan dosyalar için
-        let (k, _) = hk.create_subkey(format!(r"{ROOT}\*\shell\DonusturAc"))?;
-        k.set_value("", &"Dönüştür ile aç")?;
+        let (k, _) = hk.create_subkey(format!(r"{ROOT}\*\shell\MorphAc"))?;
+        k.set_value("", &"Morph ile aç")?;
         k.set_value("Icon", &exe)?;
         let (c, _) = k.create_subkey("command")?;
         c.set_value("", &format!("\"{exe}\" \"%1\""))?;
@@ -133,10 +133,10 @@ mod menu {
 
     pub fn uninstall() {
         let hk = RegKey::predef(HKEY_CURRENT_USER);
-        for ext in core::known_exts() { let _ = hk.delete_subkey_all(format!(r"{ROOT}\SystemFileAssociations\.{ext}\shell\Donustur")); }
-        let _ = hk.delete_subkey_all(format!(r"{ROOT}\Directory\shell\Donustur"));
-        let _ = hk.delete_subkey_all(format!(r"{ROOT}\*\shell\DonusturAc"));
-        let _ = hk.delete_subkey_all(format!(r"{ROOT}\*\shell\Donustur")); // v0.2 kalıntısı
+        for ext in core::known_exts() { for n in ["Morph", "Donustur"] { let _ = hk.delete_subkey_all(format!(r"{ROOT}\SystemFileAssociations\.{ext}\shell\{n}")); } }
+        let _ = hk.delete_subkey_all(format!(r"{ROOT}\Directory\shell\Morph")); let _ = hk.delete_subkey_all(format!(r"{ROOT}\Directory\shell\Donustur"));
+        let _ = hk.delete_subkey_all(format!(r"{ROOT}\*\shell\MorphAc")); let _ = hk.delete_subkey_all(format!(r"{ROOT}\*\shell\DonusturAc"));
+        let _ = hk.delete_subkey_all(format!(r"{ROOT}\*\shell\Donustur")); // v0.2/v0.3 kalıntıları
         if let Ok(st) = hk.open_subkey_with_flags(STATE, KEY_WRITE) { let _ = st.set_value("Menu", &0u32); }
     }
 

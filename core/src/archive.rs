@@ -61,7 +61,7 @@ pub fn unpack(src: &Path, out: &Path, ctx: &Ctx) -> Result<()> {
 
 /// Arşivi başka arşiv türüne çevir (geçici klasör üzerinden).
 pub fn repack(src: &Path, out: &Path, fmt: &str, ctx: &Ctx) -> Result<()> {
-    let tmp = std::env::temp_dir().join(format!("donustur-{}-{}", std::process::id(), fastrand()));
+    let tmp = std::env::temp_dir().join(format!("morph-{}-{}", std::process::id(), fastrand()));
     let inner = tmp.join(src.file_stem().unwrap_or_default());
     let r = unpack(src, &inner, ctx).and_then(|_| pack(&inner, out, fmt, ctx));
     let _ = fs::remove_dir_all(&tmp);
@@ -85,7 +85,7 @@ pub fn images_in(src: &Path, ctx: &Ctx) -> Result<Vec<image::DynamicImage>> {
         }
         return Ok(v);
     }
-    let tmp = std::env::temp_dir().join(format!("donustur-{}-{}", std::process::id(), fastrand()));
+    let tmp = std::env::temp_dir().join(format!("morph-{}-{}", std::process::id(), fastrand()));
     let r = unpack(src, &tmp, ctx).and_then(|_| crate::img::images_in_folder(&tmp, ctx));
     let _ = fs::remove_dir_all(&tmp);
     r

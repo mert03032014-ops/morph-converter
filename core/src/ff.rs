@@ -86,7 +86,7 @@ pub fn slideshow(dir: &Path, out: &Path, ctx: &Ctx) -> Result<()> {
         .filter(|p| p.is_file() && matches!(crate::real_ext(p).as_str(), "png" | "jpg" | "jpeg" | "webp" | "bmp")).collect();
     imgs.sort();
     if imgs.is_empty() { return Err(t("Klasörde fotoğraf yok", "No photos in folder")); }
-    let list = std::env::temp_dir().join(format!("donustur-slayt-{}.txt", std::process::id()));
+    let list = std::env::temp_dir().join(format!("morph-slayt-{}.txt", std::process::id()));
     let mut txt = String::new();
     for p in &imgs { txt += &format!("file '{}'\nduration 3\n", p.display().to_string().replace('\'', "'\\''")); }
     txt += &format!("file '{}'\n", imgs.last().unwrap().display().to_string().replace('\'', "'\\''"));

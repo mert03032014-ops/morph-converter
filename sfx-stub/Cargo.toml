@@ -2,8 +2,8 @@
 name = "sfx-stub"
 version = "0.1.0"
 edition = "2021"
-license = "GPL-3.0-or-later"
-description = "Dönüştür'ün kendini açan EXE açıcısı"
+license = "MIT"
+description = "Self-extracting EXE stub for Morph"
 
 [dependencies]
 zip = { version = "2", default-features = false, features = ["deflate"] }
