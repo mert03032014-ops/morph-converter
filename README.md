@@ -118,6 +118,10 @@ Conversions are defined as small `.toml` **recipes**: source format, target form
 - [ ] Rename everything to Morph
 - [ ] Publish the landing page on GitHub Pages
 
+### Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org) (application pending). Team roles and details: [Code signing policy](CODE_SIGNING_POLICY.md). Privacy: [PRIVACY.md](PRIVACY.md), Morph sends none of your files or personal data anywhere.
+
 ### License
 
 [MIT](LICENSE). FFmpeg, Pandoc, PDFium, LibreOffice and Calibre are separate projects under their own licenses. They are not bundled with Morph; they are downloaded on first use or installed separately.
@@ -251,6 +255,10 @@ Ayrıntılar için `CONTRIBUTING.md` dosyasına bak.
 - [ ] FBX, WOFF2, XML ve oyun texture'ları (DDS yazma)
 - [ ] Adı her yerde Morph olarak güncellemek
 - [ ] Tanıtım sayfasını GitHub Pages'te yayınlamak
+
+### Kod imzalama politikası (Code signing policy)
+
+Ücretsiz kod imzası [SignPath.io](https://about.signpath.io) tarafından, sertifika [SignPath Foundation](https://signpath.org) tarafından sağlanır (başvuru beklemede). Ayrıntılar: [Code signing policy](CODE_SIGNING_POLICY.md). Gizlilik: [PRIVACY.md](PRIVACY.md), Morph dosyalarını ya da kişisel verini hiçbir yere göndermez.
 
 ### Lisans
 

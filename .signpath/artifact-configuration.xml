@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Draft artifact configuration for SignPath.
+  Copy it into the "Artifact configurations" page of the SignPath project
+  after the application is approved. SignPath Foundation requires the
+  product name and version metadata to be enforced on every signed file.
+  Adjust the file paths to what the Tauri build actually produces.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <pe-file path="Morph.exe" product-name="Morph" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+    <pe-file path="Morph_*_x64-setup.exe" product-name="Morph" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
