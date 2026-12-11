@@ -1,0 +1,10 @@
+[workspace]
+members = ["core", "src-tauri", "sfx-stub"]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.release.package.sfx-stub]
+opt-level = "z"

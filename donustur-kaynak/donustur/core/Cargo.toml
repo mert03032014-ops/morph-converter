@@ -1,0 +1,29 @@
+[package]
+name = "donustur-core"
+version = "0.3.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+image = { version = "0.25", features = ["avif"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+walkdir = "2"
+infer = "0.16"
+img-parts = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+toml = "0.8"
+csv = "1"
+flate2 = "1"
+tar = "0.4"
+sevenz-rust2 = "0.13"
+resvg = "0.45"
+jxl-oxide = "0.11"
+psd = "0.3"
+gltf = { version = "1", default-features = false, features = ["import", "utils"] }
+pdfium-render = { version = "0.8", default-features = false, features = ["image", "thread_safe", "pdfium_latest"] }
+ureq = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Graphics_Imaging", "Win32_System_Com", "Win32_Foundation"] }

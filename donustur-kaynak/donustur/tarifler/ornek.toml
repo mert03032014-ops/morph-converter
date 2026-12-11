@@ -1,0 +1,16 @@
+# Kodsuz tarif örneği. Bu klasöre .toml dosyası koyarak yeni dönüşüm ekleyebilirsin.
+# {girdi} ve {cikti} dosya yollarıyla değiştirilir. motor: ffmpeg, pandoc, soffice ya da PATH'teki herhangi bir program.
+
+[[tarif]]
+ad = "WAV (telefon kalitesi, 8 kHz)"
+girdi = ["mp3", "wav", "m4a", "ogg", "flac"]
+cikti = "wav"
+motor = "ffmpeg"
+komut = ["-i", "{girdi}", "-ar", "8000", "-ac", "1", "-y", "{cikti}"]
+
+[[tarif]]
+ad = "MP4 (Discord için 720p)"
+girdi = ["mp4", "mov", "mkv", "webm"]
+cikti = "mp4"
+motor = "ffmpeg"
+komut = ["-i", "{girdi}", "-vf", "scale=-2:720", "-c:v", "libx264", "-crf", "28", "-preset", "fast", "-c:a", "aac", "-b:a", "96k", "-y", "{cikti}"]
