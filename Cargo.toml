@@ -1,0 +1,9 @@
+[package]
+name = "morph-converter"
+version = "0.1.0"
+edition = "2021"
+description = "Open-source universal file converter: drop a file, pick a format, get a converted copy."
+license = "MIT"
+repository = "https://github.com/mert03032014-ops/morph-converter"
+
+[dependencies]
