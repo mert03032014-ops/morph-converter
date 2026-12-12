@@ -8,8 +8,8 @@ An open-source, offline, universal file converter.
 *Her dosya. Tek tık. Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.*
 
 ![Status](https://img.shields.io/badge/status-early%20release-orange)
-![Version](https://img.shields.io/badge/version-v0.4.0-blue)
-![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
+![Version](https://img.shields.io/badge/version-v0.5.0-blue)
+![Rust](https://img.shields.io/badge/100%25-Rust-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/demo-sag-tik.gif" width="720" alt="Morph: right-click → Convert → PNG">
@@ -91,6 +91,7 @@ Builds will be published on the [Releases](../../releases) page: a no-admin inst
 ### Build from source
 
 ```bash
+rustup target add wasm32-unknown-unknown
 cargo install tauri-cli
 cargo tauri dev      # run in development mode
 cargo tauri build    # build the installer
