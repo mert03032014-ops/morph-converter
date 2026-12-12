@@ -23,7 +23,6 @@ Issue açarken: Windows sürümü, dosya türü, alttaki hata mesajının ekran 
 
 ## Geliştirme
 ```bash
-cargo install tauri-cli --version "^2"
-cargo tauri dev
+cargo run -p morph
 cargo test -p morph-core
 ```

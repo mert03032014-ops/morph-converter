@@ -3,14 +3,14 @@
 # A maintainer publishes the draft by hand on the Releases page.
 #
 # Start a release: Actions tab -> Release -> Run workflow, tick "Create a draft release"
-# (or push a tag like v0.3.1). The release tag is v + the version in tauri.conf.json.
+# (or push a tag like v0.4.0). The release tag is v + the version in app/Cargo.toml.
 #
 # After SignPath approval, add in GitHub -> Settings -> Secrets and variables -> Actions:
 #   Secret   SIGNPATH_API_TOKEN            API token of a SignPath CI user
 #   Variable SIGNPATH_ORGANIZATION_ID      from SignPath
 #   Variable SIGNPATH_PROJECT_SLUG         e.g. morph-converter
 #   Variable SIGNPATH_SIGNING_POLICY_SLUG  release-signing
-# and create the artifact configurations "binaries" and "installer"
+# and create the artifact configuration "binaries"
 # from the files in .signpath/. Until SIGNPATH_ORGANIZATION_ID is set,
 # the signing steps are skipped and the build is unsigned.
 
@@ -42,33 +42,21 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: tauri-cli@2
-
       - name: Read version
         id: ver
         shell: pwsh
         run: |
-          $v = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $v = (Select-String -Path app/Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
           "version=$v" >> $env:GITHUB_OUTPUT
 
-      - name: Build helper (self-extracting EXE stub)
-        run: cargo build --release --locked -p sfx-stub
-
-      - name: Build app
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path src-tauri/bin | Out-Null
-          Copy-Item target/release/sfx-stub.exe src-tauri/bin/
-          cargo tauri build --no-bundle
+      - name: Build app and self-extracting EXE stub (100% Rust)
+        run: cargo build --release --locked -p morph -p sfx-stub
 
       - name: Stage files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist/Morph/bin, dist/Morph/tarifler | Out-Null
           Copy-Item target/release/morph.exe dist/Morph/Morph.exe
-          if (Test-Path target/release/WebView2Loader.dll) { Copy-Item target/release/WebView2Loader.dll dist/Morph/ }
           Copy-Item target/release/sfx-stub.exe dist/Morph/bin/
           Copy-Item tarifler/* dist/Morph/tarifler/
           Copy-Item LICENSE dist/Morph/LICENSE.txt
@@ -95,44 +83,19 @@ jobs:
           wait-for-completion: true
           output-artifact-directory: dist/Morph
 
-      - name: Build installer and portable zip
+      - name: Portable zip and standalone exe
         shell: pwsh
         run: |
           $v = "${{ steps.ver.outputs.version }}"
-          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
-            $nsis = "${env:ProgramFiles(x86)}\NSIS"
-            if (-not (Test-Path "$nsis\makensis.exe")) { choco install nsis -y --no-progress }
-            $env:PATH = "$nsis;$env:PATH"
-          }
-          makensis /DVER=$v installer/morph.nsi
           Compress-Archive -Path dist/Morph -DestinationPath "dist/Morph-$v-portable.zip"
-
-      - name: Upload unsigned installer
-        id: up-inst
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-installer
-          path: dist/Morph-Setup-*.exe
-
-      - name: Sign installer
-        if: env.SIGN == 'true'
-        uses: signpath/github-action-submit-signing-request@v1
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-          artifact-configuration-slug: installer
-          github-artifact-id: ${{ steps.up-inst.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: dist
+          Copy-Item dist/Morph/Morph.exe "dist/Morph-$v.exe"
 
       - name: Upload release files
         uses: actions/upload-artifact@v4
         with:
           name: morph-${{ steps.ver.outputs.version }}-windows
           path: |
-            dist/Morph-Setup-*.exe
+            dist/Morph-*.exe
             dist/Morph-*-portable.zip
 
       - name: Create draft GitHub release
@@ -147,5 +110,5 @@ jobs:
             Code signing policy: https://github.com/mert03032014-ops/morph-converter/blob/main/CODE_SIGNING_POLICY.md
           generate_release_notes: true
           files: |
-            dist/Morph-Setup-*.exe
+            dist/Morph-*.exe
             dist/Morph-*-portable.zip

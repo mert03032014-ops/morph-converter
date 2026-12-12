@@ -9,7 +9,7 @@ An open-source, offline, universal file converter.
 
 ![Status](https://img.shields.io/badge/status-early%20release-orange)
 ![Version](https://img.shields.io/badge/version-v0.3.1-blue)
-![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
+![Rust](https://img.shields.io/badge/100%25-Rust-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/demo-sag-tik.gif" width="720" alt="Morph: right-click → Convert → PNG">
@@ -42,7 +42,7 @@ Morph is an **early release** (v0.3.1).
 |---|---|
 | Conversion core (Rust) | ✅ Passes 11 automated tests, including real video, audio, subtitle, document and PDF conversions with FFmpeg, Pandoc and PDFium |
 | On real Windows | ✅ Right-click submenu, folder → EXE and image → GIF work |
-| Not yet tried on Windows | ⏳ HEIC/RAW decoding, the installer, the CLI and most formats |
+| Not yet tried on Windows | ⏳ HEIC/RAW decoding, the built-in installer, the CLI and most formats |
 | Known bug | 🐞 The UI opens in English on Turkish Windows and must be switched by hand |
 | macOS and Linux | ⏳ Built by GitHub Actions, never tested |
 | Code signing | ⏳ Unsigned, so Windows SmartScreen may warn |
@@ -63,7 +63,7 @@ Found a bug? Please [open an issue](../../issues).
 - Shortcuts: **1–9** pick a format, **Ctrl+O** open, **Esc** cancel
 - Quality and resize options, **"shrink under 25 MB"** target, video trimming, GIF settings, output folder, multi-size ICO
 - ~**7.5 MB** app; FFmpeg, Pandoc and PDFium are downloaded on first use
-- No-admin installer, portable build, update notice
+- 100% Rust (egui interface), single exe, built-in no-admin install, update notice
 
 ### Supported formats
 
@@ -86,14 +86,13 @@ Found a bug? Please [open an issue](../../issues).
 
 ### Install
 
-Builds will be published on the [Releases](../../releases) page: a no-admin installer and a portable zip. Since the app is unsigned, choose **More info → Run anyway** if SmartScreen warns.
+Builds are published on the [Releases](../../releases) page: a single `Morph.exe` (click **Install** inside the app to add it to the Start menu) and a portable zip. Since the app is unsigned, choose **More info → Run anyway** if SmartScreen warns.
 
 ### Build from source
 
 ```bash
-cargo install tauri-cli
-cargo tauri dev      # run in development mode
-cargo tauri build    # build the installer
+cargo run -p morph                 # run in development mode
+cargo build --release -p morph     # build Morph.exe
 ```
 
 ### Command line
@@ -222,12 +221,11 @@ Program imzasız olduğu için SmartScreen uyarısı çıkarsa **Ek bilgi → Yi
 
 ### Kaynaktan derleme
 
-Gerekenler: [Rust](https://rustup.rs) ve [Tauri CLI](https://tauri.app).
+Gerekenler: sadece [Rust](https://rustup.rs).
 
 ```bash
-cargo install tauri-cli
-cargo tauri dev      # geliştirme modunda çalıştır
-cargo tauri build    # kurulum dosyasını üret
+cargo run -p morph                 # geliştirme modunda çalıştır
+cargo build --release -p morph     # Morph.exe üret
 ```
 
 ### Komut satırı

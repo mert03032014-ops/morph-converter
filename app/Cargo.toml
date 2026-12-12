@@ -1,0 +1,23 @@
+[package]
+name = "morph"
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+description = "Morph: every file, one click. Open-source offline file converter, 100% Rust."
+
+[dependencies]
+morph-core = { path = "../core" }
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts", "persistence"] }
+egui_extras = { version = "0.29", features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows = { version = "0.58", features = ["Win32_System_Console", "Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Com", "Win32_UI_Shell", "Win32_Storage_FileSystem", "Win32_System_Com_StructuredStorage", "Win32_UI_Shell_PropertiesSystem"] }
+
+[build-dependencies]
+winresource = "0.1"
