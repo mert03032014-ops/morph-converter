@@ -175,3 +175,21 @@ fn engines_end_to_end() {
     }
     no_tmp(&d);
 }
+
+/// MORPH_FBX_DIR içindeki örnek binary FBX'leri dönüştürür (yoksa atlanır).
+#[test]
+fn fbx_to_others() {
+    let Ok(src_dir) = std::env::var("MORPH_FBX_DIR") else { return };
+    let d = dir("dn_fbx");
+    for e in std::fs::read_dir(src_dir).unwrap().flatten() {
+        let src = d.join(e.file_name());
+        fs::copy(e.path(), &src).unwrap();
+        assert_eq!(detect(&src), Kind::Model);
+        for id in ["mesh:obj", "mesh:stl", "mesh:ply", "mesh:glb"] {
+            let out = convert(&src, id, &Options::default(), &Ctx::silent()).unwrap_or_else(|x| panic!("{id}: {x}"));
+            assert!(fs::metadata(&out).unwrap().len() > 100, "{id}");
+        }
+        let m = mesh::read(&src).unwrap();
+        println!("{:?}: {} köşe, {} üçgen", e.file_name(), m.v.len(), m.f.len());
+    }
+}

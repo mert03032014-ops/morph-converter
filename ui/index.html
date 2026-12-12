@@ -110,9 +110,9 @@ const L = {
     cancelled:'İptal edildi', quality:'Kalite', maxSize:'En büyük kenar (px)', targetMb:'Video hedef boyut (MB)', trim:'Video kes (sn): başlangıç / bitiş',
     gif:'GIF: fps / genişlik', outDir:'Kayıt yeri', sameDir:'Dosyanın yanı', setHint:'Boş bırakılanlar kullanılmaz.', reset:'Sıfırla', close:'Kapat',
     engHint:'Bazı formatlar için ek motor gerekir. İndirilebilenler ilk kullanımda kendiliğinden iner.', ok:'Hazır ✓', get:'İndir', install:'Kur',
-    need:'Bu dönüşüm için gerekli: ', on:'Açık ✓', off:'Kapalı', ctxOn:'Sağ tık menüsü eklendi — Windows 11: Shift + sağ tık',
+    need:'Bu dönüşüm için gerekli: ', report:'Hatayı bildir', on:'Açık ✓', off:'Kapalı', ctxOn:'Sağ tık menüsü eklendi — Windows 11: Shift + sağ tık',
     ctxOff:'Sağ tık menüsü kaldırıldı', update:v=>`Yeni sürüm var: ${v} — indirmek için tıkla`,
-    aboutText:'Morph 0.3.1 — açık kaynak, çevrimdışı, reklamsız (MIT). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar' },
+    aboutText:'Morph 0.4 — açık kaynak, çevrimdışı, reklamsız (MIT). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar' },
   en: { file:'File', folder:'Folder', settings:'Settings', engines:'Engines', ctx:'Context menu', about:'About', cancel:'Cancel',
     reveal:'Show in folder', drop:'Drop files here', dropHint:'or click to choose — originals are never touched, a copy is saved next to them',
     pick:'Convert to…', none:'This file type isn\'t supported yet', nFiles:n=>`${n} files`, common:'Conversions for all of them:',
@@ -120,11 +120,11 @@ const L = {
     cancelled:'Cancelled', quality:'Quality', maxSize:'Max edge (px)', targetMb:'Video target size (MB)', trim:'Trim video (s): start / end',
     gif:'GIF: fps / width', outDir:'Save to', sameDir:'Next to file', setHint:'Empty fields are ignored.', reset:'Reset', close:'Close',
     engHint:'Some formats need an extra engine. Downloadable ones install automatically on first use.', ok:'Ready ✓', get:'Download', install:'Install',
-    need:'Required for this conversion: ', on:'On ✓', off:'Off', ctxOn:'Context menu added — Windows 11: Shift + right-click',
+    need:'Required for this conversion: ', report:'Report bug', on:'On ✓', off:'Off', ctxOn:'Context menu added — Windows 11: Shift + right-click',
     ctxOff:'Context menu removed', update:v=>`New version available: ${v} — click to download`,
-    aboutText:'Morph 0.3.1 — open source, offline, no ads (MIT). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings' },
+    aboutText:'Morph 0.4 — open source, offline, no ads (MIT). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings' },
 };
-let lang = store.get('lang2', 'tr');
+let lang = store.get('lang3', null) || 'en';
 const tx = k => L[lang][k];
 function applyLang() {
   document.documentElement.lang = lang;
@@ -134,7 +134,7 @@ function applyLang() {
   if (!files.length) { $('fname').textContent = tx('drop'); $('hint').textContent = tx('dropHint'); } else load(files);
   refreshCtx(null); showOut(); status(tx('ready'));
 }
-$('lang').onclick = () => { lang = lang === 'tr' ? 'en' : 'tr'; store.set('lang2', lang); applyLang(); };
+$('lang').onclick = () => { lang = lang === 'tr' ? 'en' : 'tr'; store.set('lang3', lang); applyLang(); };
 
 // ---------- tema ----------
 function applyTheme() {
@@ -190,7 +190,9 @@ function opts() {
            trim_end: num('trim_end'), gif_fps: num('gif_fps') ?? 12, gif_width: num('gif_width') ?? 480, out_dir: s.out_dir || null };
 }
 
+let lastRecipe = '';
 async function run(r) {
+  lastRecipe = r.id;
   if (busy) return;
   if (!T) return status('Demo');
   busy = true; document.body.classList.add('busy');
@@ -211,12 +213,22 @@ async function run(r) {
   }
 }
 
+async function report(err) {
+  // dosyanın adı/yolu gönderilmez, sadece uzantısı
+  const ext = (files[0] || '').split(/[\\/]/).pop().split('.').slice(1).pop() || '?';
+  const ver = await T.app.getVersion().catch(() => '?');
+  const body = `**Morph:** ${ver}\n**Dönüşüm / Conversion:** ${lastRecipe}\n**Dosya türü / File type:** .${ext}\n**Windows:** ${navigator.userAgent.match(/Windows NT [\d.]+/)?.[0] || '?'}\n\n**Hata / Error:**\n\`\`\`\n${err}\n\`\`\`\n\n(İstersen ne yaptığını kısaca yaz / Optionally describe what you did)`;
+  const url = 'https://github.com/mert03032014-ops/morph-converter/issues/new?labels=bug&title=' +
+    encodeURIComponent(`[${lastRecipe}] .${ext}: ${err.split('\n')[0].slice(0, 80)}`) + '&body=' + encodeURIComponent(body);
+  T.core.invoke('open_url', { url });
+}
+
 function showErr(e) {
   if (e.startsWith('NEED:')) {
     const [title, url] = e.slice(5).split('|');
     return status(tx('need') + title, 'err', null, { label: tx('install'), go: () => T.core.invoke('open_url', { url }) });
   }
-  status('✗ ' + e, 'err');
+  status('✗ ' + e, 'err', null, T && e !== tx('cancelled') ? { label: tx('report'), go: () => report(e) } : null);
 }
 
 $('stop').onclick = () => T && T.core.invoke('cancel');
@@ -315,7 +327,18 @@ if (T) {
     if (t === 'drop' && e.payload.paths.length && !busy) load(e.payload.paths);
   });
   if (!store.get('menu-v3', false)) { store.set('menu-v3', true); refreshCtx(true); }
-  T.core.invoke('initial_paths').then(p => p.length && load(p));
+  let pend = [], timer = null, lastLoad = 0;
+  if (store.get('lang3', null) === null) T.core.invoke('system_lang').then(l => { lang = l; applyLang(); });
+  T.core.invoke('initial_paths').then(p => { if (p.length) { lastLoad = Date.now(); load(p); } });
+  // sağ tıkla birden çok dosya: diğer kopyalar dosyalarını buraya yollar, kısa sürede gelenler birleştirilir
+  T.event.listen('open-paths', ({ payload }) => {
+    if (busy) return;
+    pend.push(...payload); clearTimeout(timer);
+    timer = setTimeout(() => {
+      const base = Date.now() - lastLoad < 3000 ? files : [];
+      const all = [...new Set([...base, ...pend])]; pend = []; lastLoad = Date.now(); load(all);
+    }, 400);
+  });
   T.core.invoke('check_update').then(v => { if (v) { $('update').textContent = tx('update')(v[0]); $('update').style.display = 'block';
     $('update').onclick = () => T.core.invoke('open_url', { url: v[1] }); } });
 } else if (location.hash.startsWith('#demo')) {

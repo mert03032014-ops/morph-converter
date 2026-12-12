@@ -16,6 +16,7 @@ pub fn read(p: &Path) -> R<Mesh> {
         "stl" => read_stl(&data)?,
         "ply" => read_ply(&data)?,
         "gltf" | "glb" => read_gltf(p)?,
+        "fbx" => read_fbx(p)?,
         _ => return Err("Desteklenmeyen model".into()),
     };
     if m.f.is_empty() { return Err("Modelde yüzey bulunamadı".into()); }
@@ -240,4 +241,40 @@ fn write_glb(m: &Mesh) -> Vec<u8> {
     out.extend((j.len() as u32).to_le_bytes()); out.extend(b"JSON"); out.extend(j);
     out.extend((bin.len() as u32).to_le_bytes()); out.extend(b"BIN\0"); out.extend(bin);
     out
+}
+
+/// Binary FBX (7.x): tüm Geometry düğümlerinin köşe ve yüzlerini birleştirir.
+/// Şimdilik sadece şekil: doku, animasyon ve kemik aktarılmaz.
+fn read_fbx(p: &Path) -> R<Mesh> {
+    use fbxcel::low::v7400::AttributeValue as A;
+    use fbxcel::tree::any::AnyTree;
+    let f = std::io::BufReader::new(std::fs::File::open(p).map_err(|e| e.to_string())?);
+    let tree = match AnyTree::from_seekable_reader(f) {
+        Ok(AnyTree::V7400(_, t, _)) => t,
+        Ok(_) => return Err("Bu FBX sürümü desteklenmiyor".into()),
+        Err(_) => return Err(crate::t("Sadece binary FBX destekleniyor (ASCII FBX değil)", "Only binary FBX is supported (not ASCII FBX)")),
+    };
+    let mut m = Mesh::default();
+    let objects = tree.root().first_child_by_name("Objects").ok_or("FBX: Objects yok")?;
+    for g in objects.children_by_name("Geometry") {
+        let verts: Vec<f64> = match g.first_child_by_name("Vertices").and_then(|n| n.attributes().first().cloned()) {
+            Some(A::ArrF64(v)) => v,
+            Some(A::ArrF32(v)) => v.into_iter().map(f64::from).collect(),
+            _ => continue,
+        };
+        let idx: Vec<i32> = match g.first_child_by_name("PolygonVertexIndex").and_then(|n| n.attributes().first().cloned()) {
+            Some(A::ArrI32(v)) => v,
+            _ => continue,
+        };
+        let base = m.v.len() as u32;
+        let n = (verts.len() / 3) as u32;
+        for c in verts.chunks_exact(3) { m.v.push([c[0] as f32, c[1] as f32, c[2] as f32]); }
+        let mut poly = Vec::new();
+        for i in idx {
+            let (v, end) = if i < 0 { ((!i) as u32, true) } else { (i as u32, false) };
+            if v < n { poly.push(base + v); }
+            if end { push_poly(&mut m, &poly); poly.clear(); }
+        }
+    }
+    Ok(m)
 }

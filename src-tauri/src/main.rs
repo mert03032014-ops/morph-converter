@@ -76,6 +76,19 @@ fn thumbnail(path: String) -> Option<String> {
 #[tauri::command]
 fn reveal(path: String) { shell::reveal(&path) }
 
+/// Windows'un arayüz dili Türkçe ise "tr", değilse "en".
+#[tauri::command]
+fn system_lang() -> String {
+    #[cfg(windows)]
+    {
+        let id = unsafe { windows::Win32::Globalization::GetUserDefaultUILanguage() };
+        if id & 0x3ff == 0x1f { return "tr".into(); }
+        return "en".into();
+    }
+    #[cfg(not(windows))]
+    { if std::env::var("LANG").unwrap_or_default().starts_with("tr") { "tr".into() } else { "en".into() } }
+}
+
 #[tauri::command]
 fn open_url(url: String) { if url.starts_with("https://") { shell::open(&url) } }
 
@@ -109,9 +122,16 @@ fn main() {
     shell::refresh_menu_if_moved();
 
     tauri::Builder::default()
+        // Tek kopya: sağ tıkla birden çok dosya açılınca hepsi ilk pencerede toplanır
+        .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
+            use tauri::{Emitter, Manager};
+            let files: Vec<String> = argv.into_iter().skip(1).filter(|a| !a.starts_with("--") && std::path::Path::new(a).exists()).collect();
+            if !files.is_empty() { let _ = app.emit("open-paths", files); }
+            if let Some(w) = app.get_webview_window("main") { let _ = w.unminimize(); let _ = w.set_focus(); }
+        }))
         .plugin(tauri_plugin_dialog::init())
         .manage(Cancel::default())
-        .invoke_handler(tauri::generate_handler![recipes, set_lang, convert, cancel, engines, install_engine, thumbnail,
+        .invoke_handler(tauri::generate_handler![system_lang, recipes, set_lang, convert, cancel, engines, install_engine, thumbnail,
             reveal, open_url, initial_paths, context_menu, check_update])
         .run(tauri::generate_context!())
         .expect("Morph başlatılamadı");
