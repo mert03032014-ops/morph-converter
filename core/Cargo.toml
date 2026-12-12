@@ -1,6 +1,6 @@
 [package]
 name = "morph-core"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 license = "MIT"
 
@@ -21,6 +21,7 @@ sevenz-rust2 = "0.13"
 resvg = "0.45"
 jxl-oxide = "0.11"
 psd = "0.3"
+fbxcel = { version = "0.9", features = ["tree"] }
 gltf = { version = "1", default-features = false, features = ["import", "utils"] }
 pdfium-render = { version = "0.8", default-features = false, features = ["image", "thread_safe", "pdfium_latest"] }
 ureq = "2"

@@ -8,7 +8,7 @@ An open-source, offline, universal file converter.
 *Her dosya. Tek tık. Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.*
 
 ![Status](https://img.shields.io/badge/status-early%20release-orange)
-![Version](https://img.shields.io/badge/version-v0.3.1-blue)
+![Version](https://img.shields.io/badge/version-v0.4.0-blue)
 ![Rust](https://img.shields.io/badge/Rust-Tauri-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -78,7 +78,7 @@ Found a bug? Please [open an issue](../../issues).
 | Office | DOCX/PPTX/XLSX ↔ PDF, Excel ↔ CSV | LibreOffice (install separately) |
 | E-books | EPUB, MOBI, AZW3 | Calibre (install separately) |
 | Archives | ZIP, 7Z, TAR.GZ; folder/ZIP → **self-extracting EXE** | Built-in |
-| 3D models | OBJ, STL, PLY, glTF, GLB | Built-in (Rust) |
+| 3D models | OBJ, STL, PLY, glTF, GLB, FBX (read, mesh only) | Built-in (Rust) |
 | Fonts | TTF/OTF → WOFF | Built-in |
 | Data | JSON, YAML, TOML, CSV | Built-in |
 
@@ -205,7 +205,7 @@ Hata bulursan lütfen [issue aç](../../issues). Her rapor işe yarar.
 | Office | DOCX/PPTX/XLSX ↔ PDF, Excel ↔ CSV | LibreOffice (ayrıca kurulmalı) |
 | E-kitap | EPUB, MOBI, AZW3 | Calibre (ayrıca kurulmalı) |
 | Arşiv | ZIP, 7Z, TAR.GZ; klasör/ZIP → **kendini açan EXE** | Dahili |
-| 3D model | OBJ, STL, PLY, glTF, GLB | Dahili (Rust) |
+| 3D model | OBJ, STL, PLY, glTF, GLB, FBX (okuma, sadece şekil) | Dahili (Rust) |
 | Yazı tipi | TTF/OTF → WOFF | Dahili |
 | Veri | JSON, YAML, TOML, CSV | Dahili |
 
