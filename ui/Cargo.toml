@@ -1,6 +1,6 @@
 [package]
 name = "morph-ui"
-version = "0.5.0"
+version = "0.4.0"
 edition = "2021"
 license = "MIT"
 description = "Morph arayüzü: Rust ile yazılıp WebAssembly'ye derlenir"

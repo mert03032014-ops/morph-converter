@@ -3008,7 +3008,7 @@ dependencies = [
 
 [[package]]
 name = "morph"
-version = "0.5.0"
+version = "0.4.0"
 dependencies = [
  "base64 0.22.1",
  "morph-core",
@@ -3026,7 +3026,7 @@ dependencies = [
 
 [[package]]
 name = "morph-core"
-version = "0.5.0"
+version = "0.4.0"
 dependencies = [
  "csv",
  "fbxcel",
@@ -3053,7 +3053,7 @@ dependencies = [
 
 [[package]]
 name = "morph-ui"
-version = "0.5.0"
+version = "0.4.0"
 dependencies = [
  "js-sys",
  "serde",

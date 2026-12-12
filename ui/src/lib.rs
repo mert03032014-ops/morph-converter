@@ -109,8 +109,8 @@ fn t(k: &str) -> String {
         "on" => "Açık ✓", "On ✓"; "off" => "Kapalı", "Off";
         "ctxOn" => "Sağ tık menüsü eklendi — Windows 11: Shift + sağ tık", "Context menu added — Windows 11: Shift + right-click";
         "ctxOff" => "Sağ tık menüsü kaldırıldı", "Context menu removed";
-        "aboutText" => "Morph 0.5 — %100 Rust, açık kaynak, çevrimdışı, reklamsız (MIT). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar",
-                       "Morph 0.5 — 100% Rust, open source, offline, no ads (MIT). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings";
+        "aboutText" => "Morph 0.4 — %100 Rust, açık kaynak, çevrimdışı, reklamsız (MIT). Kısayollar: Ctrl+O dosya, Ctrl+Shift+O klasör, 1-9 format, Esc iptal, Ctrl+, ayarlar",
+                       "Morph 0.4 — 100% Rust, open source, offline, no ads (MIT). Shortcuts: Ctrl+O file, Ctrl+Shift+O folder, 1-9 format, Esc cancel, Ctrl+, settings";
     }.to_string()
 }
 fn en() -> bool { st(|s| s.lang == "en") }

@@ -8,7 +8,7 @@ An open-source, offline, universal file converter.
 *Her dosya. Tek tık. Açık kaynak, çevrimdışı çalışan evrensel dosya dönüştürücü.*
 
 ![Status](https://img.shields.io/badge/status-early%20release-orange)
-![Version](https://img.shields.io/badge/version-v0.5.0-blue)
+![Version](https://img.shields.io/badge/version-v0.4.0-blue)
 ![Rust](https://img.shields.io/badge/100%25-Rust-dea584)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
