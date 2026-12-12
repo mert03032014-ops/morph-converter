@@ -2,7 +2,7 @@
 ; Derleme: makensis /DVER=0.3.1 installer\morph.nsi  (önce dist\Morph klasörü hazırlanmalı)
 Unicode true
 !ifndef VER
-  !define VER "0.4.0"
+  !define VER "0.5.0"
 !endif
 Name "Morph"
 OutFile "..\dist\Morph-Setup-${VER}.exe"

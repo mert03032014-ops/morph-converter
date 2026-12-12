@@ -23,6 +23,7 @@ Issue açarken: Windows sürümü, dosya türü, alttaki hata mesajının ekran 
 
 ## Geliştirme
 ```bash
+rustup target add wasm32-unknown-unknown
 cargo install tauri-cli --version "^2"
 cargo tauri dev
 cargo test -p morph-core

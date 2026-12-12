@@ -6,3 +6,5 @@ Thumbs.db
 /dist
 /src-tauri/bin
 /src-tauri/target
+
+ui-dist/
